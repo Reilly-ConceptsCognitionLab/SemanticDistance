@@ -1,7 +1,7 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-<br> <br> <br>
+<br> <br>
 
 <h1 style="color: #8B0000;">
 
@@ -178,19 +178,19 @@ knitr::kable(head(Monologue_Cleaned, 12), format = "pipe", digits=2)
 ```
 
 | id_row_orig | text_initialsplit | word_clean | id_row_postsplit |
-|:------------|:------------------|:-----------|-----------------:|
-| 1           | the               | NA         |                1 |
-| 1           | girl              | girl       |                2 |
-| 1           | walked            | walk       |                3 |
-| 1           | down              | down       |                4 |
-| 1           | the               | NA         |                5 |
-| 1           | street.           | street     |                6 |
-| 1           | the               | NA         |                7 |
-| 1           | wrestler          | wrestler   |                8 |
-| 1           | punched           | punch      |                9 |
-| 1           | the               | NA         |               10 |
-| 1           | boxer.            | boxer      |               11 |
-| 1           | i                 | NA         |               12 |
+|:------------|:------------------|:-----------|:-----------------|
+| 1           | the               | NA         | 1                |
+| 1           | girl              | girl       | 2                |
+| 1           | walked            | walk       | 3                |
+| 1           | down              | down       | 4                |
+| 1           | the               | NA         | 5                |
+| 1           | street.           | street     | 6                |
+| 1           | the               | NA         | 7                |
+| 1           | wrestler          | wrestler   | 8                |
+| 1           | punched           | punch      | 9                |
+| 1           | the               | NA         | 10               |
+| 1           | boxer.            | boxer      | 11               |
+| 1           | i                 | NA         | 12               |
 
 ## Clean Dialogue Transcripts
 
@@ -210,19 +210,19 @@ knitr::kable(head(Dialogue_Cleaned, 12), format = "pipe", digits=2)
 ```
 
 | id_row_orig | text_initialsplit | speaker | word_clean | id_row_postsplit | turn_count |
-|:------------|:------------------|:--------|:-----------|-----------------:|-----------:|
-| 1           | hi                | Mary    | NA         |                1 |          1 |
-| 1           | peter             | Mary    | peter      |                2 |          1 |
-| 1           | its               | Mary    | NA         |                3 |          1 |
-| 1           | its               | Mary    | NA         |                4 |          1 |
-| 1           | nice              | Mary    | nice       |                5 |          1 |
-| 1           | to                | Mary    | NA         |                6 |          1 |
-| 1           | see               | Mary    | see        |                7 |          1 |
-| 1           | you               | Mary    | NA         |                8 |          1 |
-| 2           | hi                | Peter   | NA         |                9 |          2 |
-| 2           | mary              | Peter   | mary       |               10 |          2 |
-| 2           | hot               | Peter   | hot        |               11 |          2 |
-| 2           | out               | Peter   | out        |               12 |          2 |
+|:------------|:------------------|:--------|:-----------|:-----------------|-----------:|
+| 1           | hi                | Mary    | NA         | 1                |          1 |
+| 1           | peter             | Mary    | peter      | 2                |          1 |
+| 1           | its               | Mary    | NA         | 3                |          1 |
+| 1           | its               | Mary    | NA         | 4                |          1 |
+| 1           | nice              | Mary    | nice       | 5                |          1 |
+| 1           | to                | Mary    | NA         | 6                |          1 |
+| 1           | see               | Mary    | see        | 7                |          1 |
+| 1           | you               | Mary    | NA         | 8                |          1 |
+| 2           | hi                | Peter   | NA         | 9                |          2 |
+| 2           | mary              | Peter   | mary       | 10               |          2 |
+| 2           | hot               | Peter   | hot        | 11               |          2 |
+| 2           | out               | Peter   | out        | 12               |          2 |
 
 ## Clean/Format Word Pairs in Columns
 
@@ -245,14 +245,14 @@ WordPairs_Clean <- clean_paired_cols(dat=Word_Pairs, wordcol1='word1', wordcol2=
 knitr::kable(head(WordPairs_Clean, 6), format = "simple", digits=2) 
 ```
 
-| id_row_orig | word1_clean | word2_clean | word1 | word2     |
-|:------------|:------------|:------------|:------|:----------|
-| 1           | dog         | trumpet     | Dog   | trumpet   |
-| 2           | the         | banana      | the   | BANANA    |
-| 3           | rat         | astronaut   | rat   | astronaut |
-| 5           | bird        | bird        | bird  | bird      |
-| 6           | shark       | shark       | shark | shark     |
-| 8           | dog         | leash       | Dog   | leash     |
+| word1 | word2     | id_row_orig | word1_clean | word2_clean |
+|:------|:----------|:------------|:------------|:------------|
+| Dog   | trumpet   | 1           | dog         | trumpet     |
+| the   | BANANA    | 2           | the         | banana      |
+| rat   | astronaut | 3           | rat         | astronaut   |
+| \*&^% | lizard    | 4           |             | lizard      |
+| bird  | bird      | 5           | bird        | bird        |
+| shark | shark     | 6           | shark       | shark       |
 
 <br> <br>
 
@@ -287,7 +287,7 @@ knitr::kable(head(Ngram2Word_Dists1, 8), format = "pipe", digits = 2)
 ```
 
 | id_row_orig | text_initialsplit | word_clean | id_row_postsplit | CosDist_1gram_glo | CosDist_1gram_sd15 |
-|:---|:---|:---|---:|---:|---:|
+|:---|:---|:---|:---|---:|---:|
 | 1 | the | NA | 1 | NA | NA |
 | 1 | girl | girl | 2 | NA | NA |
 | 1 | walked | walk | 3 | 0.47 | 1.06 |
@@ -326,7 +326,7 @@ knitr::kable(head(Ngram2Ngram_Dist1, 8), format = "pipe", digits = 2)
 ```
 
 | id_row_orig | text_initialsplit | word_clean | id_row_postsplit | CosDist_2gram_GLO | CosDist_2gram_SD15 |
-|:---|:---|:---|---:|---:|---:|
+|:---|:---|:---|:---|---:|---:|
 | 1 | the | NA | 1 | NA | NA |
 | 1 | girl | girl | 2 | NA | NA |
 | 1 | walked | walk | 3 | NA | NA |
@@ -366,11 +366,11 @@ knitr::kable(head(Anchored_Dists1, 4), format = "pipe", digits = 2)
 ```
 
 | id_row_postsplit | word_clean | CosDist_Anchor_GLO | CosDist_Anchor_SD15 |
-|-----------------:|:-----------|-------------------:|--------------------:|
-|                1 | NA         |                 NA |                  NA |
-|                2 | girl       |               0.26 |                0.42 |
-|                3 | walk       |               0.16 |                0.19 |
-|                4 | down       |               0.12 |                0.27 |
+|:-----------------|:-----------|-------------------:|--------------------:|
+| 1                | NA         |                 NA |                  NA |
+| 2                | girl       |               0.22 |                0.42 |
+| 3                | walk       |               0.19 |                0.74 |
+| 4                | down       |               0.14 |                0.62 |
 
 <br>
 
@@ -418,14 +418,14 @@ Columns_Dists <- dist_paired_cols(WordPairs_Clean) #only argument is dataframe
 knitr::kable(head(Columns_Dists, 6), format = "pipe", digits = 2)
 ```
 
-| id_row_orig | word1_clean | word2_clean | word1 | word2     | CosDist_SD15 | CosDist_GLO |
-|:------------|:------------|:------------|:------|:----------|-------------:|------------:|
-| 1           | dog         | trumpet     | Dog   | trumpet   |         0.45 |        0.84 |
-| 2           | the         | banana      | the   | BANANA    |         1.18 |        0.77 |
-| 3           | rat         | astronaut   | rat   | astronaut |         1.22 |        0.93 |
-| 5           | bird        | bird        | bird  | bird      |         0.00 |        0.00 |
-| 6           | shark       | shark       | shark | shark     |         0.00 |        0.00 |
-| 8           | dog         | leash       | Dog   | leash     |         0.68 |        0.50 |
+| word1 | word2     | id_row_orig | word1_clean | word2_clean | CosDist_SD15 | CosDist_GLO |
+|:------|:----------|:------------|:------------|:------------|-------------:|------------:|
+| Dog   | trumpet   | 1           | dog         | trumpet     |         0.45 |        0.84 |
+| the   | BANANA    | 2           | the         | banana      |         1.18 |        0.77 |
+| rat   | astronaut | 3           | rat         | astronaut   |         1.22 |        0.93 |
+| \*&^% | lizard    | 4           |             | lizard      |           NA |          NA |
+| bird  | bird      | 5           | bird        | bird        |         0.00 |        0.00 |
+| shark | shark     | 6           | shark       | shark       |         0.00 |        0.00 |
 
 <br> <br> <br>
 
@@ -500,11 +500,11 @@ mynetwork <- wordlist_to_network(MyCleanList, output='network', dist_type='embed
 
 ``` r
 print(mynetwork)
-#> IGRAPH 08987c1 UNW- 17 68 -- 
+#> IGRAPH 934aa7b UNW- 17 68 -- 
 #> + attr: name (v/c), cluster (v/n), color (v/c), size (v/n), label
 #> | (v/c), label.color (v/c), label.cex (v/n), weight (e/n), color (e/c),
 #> | width (e/n)
-#> + edges from 08987c1 (vertex names):
+#> + edges from 934aa7b (vertex names):
 #>  [1] trombone--missile trombone--gun     trombone--bullet  trombone--knife  
 #>  [5] trombone--spear   trombone--apple   trombone--banana  trombone--tomato 
 #>  [9] trombone--disgust trombone--angry   trombone--sad     trombone--happy  
