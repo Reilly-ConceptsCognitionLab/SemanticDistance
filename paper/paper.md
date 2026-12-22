@@ -70,6 +70,7 @@ There are many compelling theoretical and clinical applications for measuring co
  
 # State of the field
 Many of the text cleaning, formatting, and pairwise distance operations within `SemanticDistance` are redundant with other R packages such as `Embedplyr` [@TeitelbaumTwo:2025], `Quanteda` [@benoit_quanteda_2018], `PsychWordVec` [@Wu_PsyWord26], and `text` [@kjell_text_23]. The main advantages of `SemanticDistance` over existing packages include:
+
 1. An integrated text cleaning, distance computation, and network workflow that is executed within the same package
 2. A coding argument structure that is simple/basic enough so that the package will be accessible to non-experts in computational linguistics and/or natural language processing
 3. Computation of rolling metrics of semantic distance, allowing for analyses of word-to-word shifts in meaning in native prose 
@@ -85,6 +86,7 @@ Semantic distance is an empirical measure of conceptual relatedness between two 
 Although there are many mathematical approaches to aggregating vectors across words/documents [@Teitelbaum:2025], `SemanticDistance` computes arithmetic means of multi-word vectors prior to deriving cosine distances between constituents.
 
 `SemanticDistance` computes indices of relatedness between lexical constituents within the following text formats:
+
 1. **monologues**: stories, narratives, and structured text
 2. **dialogues**: turn-to-turn within two-person conversation transcripts
 3. **word pairs in columns**:  word pairs
